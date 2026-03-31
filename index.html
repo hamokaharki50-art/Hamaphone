@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hama Phone | ڕێڕەوی سوتاندنی ئەکاونت</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root { --gold: #ffcc00; --white: #fff; --bg: #000; }
+        * { box-sizing: border-box; font-family: 'Noto Sans Arabic', sans-serif; }
+        body { background: var(--bg); color: #fff; margin: 0; padding: 10px; }
+
+        .container {
+            width: 100%; max-width: 600px; background: #050505;
+            border: 4px solid var(--gold); border-radius: 50px; padding: 25px;
+            margin: auto; box-shadow: 0 0 25px var(--gold);
+            animation: ledBorder 4s infinite alternate;
+        }
+
+        @keyframes ledBorder { 
+            0% { border-color: var(--gold); box-shadow: 0 0 10px var(--gold); }
+            100% { border-color: var(--white); box-shadow: 0 0 30px var(--white); }
+        }
+
+        .header h1 {
+            text-align: center; font-size: 42px; margin-bottom: 5px;
+            background: linear-gradient(90deg, #ffcc00, #fff, #ffcc00);
+            background-size: 200% auto; -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; animation: shine 3s linear infinite;
+        }
+        @keyframes shine { to { background-position: 200% center; } }
+
+        /* تاتەکان */
+        .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 30px; }
+        .tab-btn {
+            background: #111; border: 1px solid #333; padding: 12px 5px;
+            border-radius: 15px; text-align: center; cursor: pointer; color: var(--gold); font-size: 11px;
+        }
+        .tab-btn.active { background: var(--gold); color: #000; font-weight: bold; }
+
+        /* شێوازی هەنگاوەکان */
+        .content { display: none; animation: fadeIn 0.4s ease; }
+        .content.active { display: block; }
+
+        .timeline { border-right: 2px dashed var(--gold); margin-right: 20px; padding-right: 25px; position: relative; }
+        .step { position: relative; margin-bottom: 35px; }
+        .step::before {
+            content: ''; position: absolute; right: -33px; top: 0;
+            width: 15px; height: 15px; background: var(--gold); border: 3px solid #000; border-radius: 50%;
+        }
+        .step b { color: var(--gold); font-size: 16px; display: block; margin-bottom: 8px; }
+        .step p { font-size: 13px; color: #ccc; margin: 0; line-height: 1.6; }
+        .step .en-ar { font-size: 11px; color: #777; font-family: sans-serif; direction: ltr; text-align: right; margin-top: 5px; }
+
+        .code-box {
+            background: #000; padding: 15px; border-radius: 15px; border: 1px dashed #444;
+            color: #00ff00; font-family: monospace; font-size: 11px; direction: ltr; text-align: left; margin-top: 15px;
+        }
+
+        /* پەیوەندی */
+        .footer { background: #0a0a0a; border: 2px solid var(--gold); border-radius: 35px; padding: 15px; margin-top: 30px; }
+        .c-item { display: flex; align-items: center; background: #000; padding: 12px; border-radius: 18px; margin-bottom: 10px; text-decoration: none; border: 1px solid #222; direction: ltr; }
+        .c-icon { width: 40px; height: 40px; background: var(--gold); border-radius: 50%; display: flex; justify-content: center; align-items: center; margin-right: 15px; color: #000; }
+        .c-val { color: var(--gold); font-weight: bold; font-size: 16px; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>HAMA PHONE</h1>
+        <p style="text-align: center; color: #666; font-size: 12px;">پسپۆڕی تەکنیکی و سکیوریتی</p>
+    </div>
+
+    <div class="tabs">
+        <div class="tab-btn active" onclick="tab(event, 'tt')"><i class="fab fa-tiktok"></i> TikTok</div>
+        <div class="tab-btn" onclick="tab(event, 'ig')"><i class="fab fa-instagram"></i> Insta</div>
+        <div class="tab-btn" onclick="tab(event, 'fb')"><i class="fab fa-facebook"></i> Facebook</div>
+        <div class="tab-btn" onclick="tab(event, 'sc')"><i class="fab fa-snapchat"></i> Snap</div>
+    </div>
+
+    <div id="tt" class="content active">
+        <div class="timeline">
+            <div class="step">
+                <b>١. کردنەوەی ئەپ / افتح التطبيق</b>
+                <p>سەرەتا ئەپی تیکتۆک بکەرەوە و لە بەشی گەڕان (Search) ناوی ئەکاونتە ساختەکە بنوسە.</p>
+                <div class="en-ar">Open TikTok > Search for the target username.</div>
+            </div>
+            <div class="step">
+                <b>٢. چوونە ناو پڕۆفایل / دخول الملف</b>
+                <p>کلیک لە وێنەی پڕۆفایلەکەی بکە بۆ ئەوەی پەڕەی سەرەکی پڕۆفایلەکەی لێ بکەرێتەوە.</p>
+                <div class="en-ar">Click on the profile picture to enter the account.</div>
+            </div>
+            <div class="step">
+                <b>٣. ناردنی ڕیپۆرت / إرسال البلاغ</b>
+                <p>لە سەرەوە لای ڕاست کلیک لە (تیرەکە) یان (سێ خاڵەکە) بکە، دواتر ئایکۆنی ئاڵاکە 🚩 (Report) هەڵبژێرە.</p>
+                <div class="en-ar">Top right: Share arrow or 3 dots > Select Report.</div>
+            </div>
+            <div class="step">
+                <b>٤. جۆری سوتاندن / نوع الإغلاق</b>
+                <p>بژاردەی (Report Account) دابگرە، پاشان (Deceptive Content) و لە کۆتاییدا (Impersonation).</p>
+                <div class="en-ar">Report Account > Deceptive > Impersonation > Me.</div>
+            </div>
+        </div>
+        <div class="code-box">TikTok Team, this user is impersonating me. Review and Ban.</div>
+    </div>
+
+    <div id="fb" class="content">
+        <div class="timeline">
+            <div class="step">
+                <b>١. گەڕان بۆ پەیج / البحث عن الصفحة</b>
+                <p>ئەپی فەیسبووک بکەرەوە، ناوی پەیجەکە یان پڕۆفایلەکە بنوسە و بچۆ ناو پڕۆفایلەکەی.</p>
+                <div class="en-ar">Open FB > Search & Enter the profile.</div>
+            </div>
+            <div class="step">
+                <b>٢. دوگمەی سێ خاڵ / زر النقاط الثلاث</b>
+                <p>لە تەنیشت دوگمەی (Follow یان Message) سێ خاڵت بۆ دانراوە، کلیکی لێ بکە.</p>
+                <div class="en-ar">Click the 3 dots next to the message button.</div>
+            </div>
+            <div class="step">
+                <b>٣. پشتگیری و ڕیپۆرت / الدعم والإبلاغ</b>
+                <p>بژاردەی (Find Support or Report) هەڵبژێرە، پاشان (Fake Account).</p>
+                <div class="en-ar">Select: Find Support or Report > Fake Account.</div>
+            </div>
+            <div class="step">
+                <b>٤. جێگیرکردن / تأكيد البلاغ</b>
+                <p>لە کۆتاییدا (Done) یان (Submit) دابگرە بۆ ناردنی سکاڵاکە.</p>
+                <div class="en-ar">Click Done / Submit to finalize.</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="ig" class="content">
+        <div class="timeline">
+            <div class="step">
+                <b>١. پڕۆفایلی ئینستاگرام</b>
+                <p>بچۆ سەر پڕۆفایلی کەسەکە، لە سەرەوە لای ڕاست سێ خاڵەکە دابگرە.</p>
+                <div class="en-ar">Profile > Top right dots (•••).</div>
+            </div>
+            <div class="step">
+                <b>٢. ناردنی سکاڵا</b>
+                <p>دوگمەی (Report) دابگرە، پاشان (Something about this account).</p>
+                <div class="en-ar">Report > Something about this account.</div>
+            </div>
+            <div class="step">
+                <b>٣. هۆکاری سوتاندن</b>
+                <p>بژاردەی (Pretending to be someone else) هەڵبژێرە و کلیک لە (Me) بکە.</p>
+                <div class="en-ar">Pretending to be someone else > Me.</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="sc" class="content">
+        <div class="timeline">
+            <div class="step">
+                <b>١. چاتی کەسەکە</b>
+                <p>بچۆ بەشی چاتەکان، دەستت لەسەر ناوی کەسەکە دابنێ تا مینیۆکە دەکرێتەوە.</p>
+                <div class="en-ar">Hold the username in Chat list.</div>
+            </div>
+            <div class="step">
+                <b>٢. بەڕێوەبردنی هاوڕێیەتی</b>
+                <p>بژاردەی (Manage Friendship) هەڵبژێرە، پاشان (Report).</p>
+                <div class="en-ar">Manage Friendship > Report.</div>
+            </div>
+            <div class="step">
+                <b>٣. جۆری کێشەکە</b>
+                <p>بژاردەی (They are being annoying) یان (Spam) دابگرە و بینێرە.</p>
+                <div class="en-ar">Select reason > Submit Report.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <a href="tel:07509395657" class="c-item">
+            <div class="c-icon"><i class="fas fa-phone-alt"></i></div>
+            <div class="c-val">0750 939 56 57</div>
+        </a>
+        <a href="#" class="c-item">
+            <div class="c-icon"><i class="fab fa-tiktok"></i></div>
+            <div class="c-val">@Ebnharki</div>
+        </a>
+    </div>
+</div>
+
+<script>
+    function tab(evt, tabId) {
+        var i, contents, buttons;
+        contents = document.getElementsByClassName("content");
+        for (i = 0; i < contents.length; i++) { contents[i].style.display = "none"; contents[i].classList.remove("active"); }
+        buttons = document.getElementsByClassName("tab-btn");
+        for (i = 0; i < buttons.length; i++) { buttons[i].classList.remove("active"); }
+        document.getElementById(tabId).style.display = "block";
+        document.getElementById(tabId).classList.add("active");
+        evt.currentTarget.classList.add("active");
+    }
+</script>
+
+</body>
+</html>
